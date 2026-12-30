@@ -2,6 +2,8 @@
 
 GO TO: https://velocepdf.ai.studio
 
+WARNING: VELOCE IS STILL IN DEVELOP STATUS, ALL THE PAYMENTS ARE CURRENTY DISABLED FOR TESTING THE CHECKOUT WITH THIRD-PART PARTNERS, ONCE ALL THE PAYMENTS ARE AVAIBLE A NEW VERSION WILL RELEASE
+
 **PDF Editor Veloce** is a browser-based platform for editing, annotating, converting, and automating PDF documents without installing desktop software.
 
 The entire processing pipeline—including compression, OCR, watermarking, and batch automations—runs **100% locally in the browser (Client-Side)** via WebAssembly, HTML5 Canvas, and native JavaScript libraries. No PDF document is ever uploaded to or stored on remote servers, ensuring zero server-side compute costs and maximum user privacy.
