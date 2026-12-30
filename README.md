@@ -1,82 +1,80 @@
 # ⚡ PDF Editor Veloce
 
-![Client-Side](https://shields.io)
-![Stack](https://shields.io)
-![Stripe](https://shields.io)
-![Auth](https://shields.io)
+GO TO: https://velocepdf.ai.studio
 
-**PDF Editor Veloce** è una piattaforma web per modificare, annotare, convertire e automatizzare documenti PDF direttamente nel browser.
+**PDF Editor Veloce** is a browser-based platform for editing, annotating, converting, and automating PDF documents without installing desktop software.
 
-L'intera elaborazione dei file (compressione, OCR, filigrane e automazioni) avviene **100% in locale (Client-Side)** tramite WebAssembly, HTML5 Canvas e librerie native JavaScript. Nessun documento viene mai caricato o archiviato su server remoti: zero costi di computazione backend e massima riservatezza per l'utente.
+The entire processing pipeline—including compression, OCR, watermarking, and batch automations—runs **100% locally in the browser (Client-Side)** via WebAssembly, HTML5 Canvas, and native JavaScript libraries. No PDF document is ever uploaded to or stored on remote servers, ensuring zero server-side compute costs and maximum user privacy.
 
 ---
 
-## ✨ Funzionalità Principali
+## ✨ Core Features
 
-### 🆓 Editor Base (Gratuito per sempre, senza account)
-Tutte le operazioni essenziali sono accessibili immediatamente senza registrazione:
-* **Rendering & Creazione:** Apertura istantanea tramite drag-and-drop con rendering vettoriale HD (`pdfjs-dist`) e creazione di fogli bianchi A4.
-* **Testo & Tipografia:** Caselle di testo con font PDF standard (*Helvetica, TimesRoman, Courier*), formattazione grassetto/corsivo, colori e adattamento automatico (`fit-to-box`).
-* **Evidenziazione & Disegno Vettoriale:** Evidenziatore squadrato, arrotondato o a mano libera (con raddrizzamento automatico), tratto libero, forme geometriche (rettangoli, ellissi, linee, frecce) e inserimento immagini (PNG/JPEG) con rotazione a 360°.
-* **Firma Digitale:** Disegno a mano libera (mouse/touch), firma calligrafica da tastiera o caricamento immagine.
-* **Oscuramento (Redact):** Copertura permanente e irreversibile di dati sensibili prima dell'esportazione.
-* **Gestione Pagine & Unione:** Miniature in tempo reale, riordino, rotazione (±90°, 180°), duplicazione, eliminazione, numerazione automatica e fusione multi-file.
-* **Navigazione & Export:** Zoom continuo (50%–300%), cronologia `Undo / Redo` illimitata ed esportazione vettoriale senza perdita di qualità tramite `pdf-lib`.
+### 🆓 Base PDF Editor (Free Forever, No Account Required)
+All essential tools for working with PDFs are available free of charge, forever, with zero sign-up friction:
+* **Rendering & Creation:** Instant drag-and-drop file loading with HD vector rendering (`pdfjs-dist`) and one-click blank A4 sheet creation.
+* **Text & Typography:** Text boxes supporting standard PDF font families (*Helvetica, TimesRoman, Courier*), bold/italic formatting, custom font sizes (pt), colors, and proportional `fit-to-box` resizing.
+* **Smart Highlighting & Vector Drawing:** Square, rounded, or freehand highlighter (with automatic angle straightening), freehand drawing, native vector shapes (rectangle, ellipse/circle, line, directional arrow), and PNG/JPEG image insertion with 360° rotation.
+* **Digital Signatures:** Three input modes—freehand drawing (mouse, stylus, or touch), typed calligraphic signatures, or uploading an existing signature image.
+* **Sensitive Data Redaction:** Permanent, irreversible black-out blocks to sanitize confidential information before exporting.
+* **Page Management & Merging:** Real-time thumbnail sidebar, drag/arrow reordering, ±90° and 180° rotation, page duplication, deletion, custom page numbering, and native multi-PDF merging.
+* **Navigation & Export:** Continuous zoom (50%–300%), unlimited `Undo / Redo` history snapshots, and lossless vector export powered by `pdf-lib`.
 
 ---
 
-## 💎 Piani e Funzionalità Avanzate
+## 💎 Plans & Advanced Capabilities
 
-| Funzionalità | 🆓 Free | ⚡ Ultra Light (`1,99€/mese`) | ☀️ Bright (`3,99€/mese`) | ✨ Luminous (`5,99€/mese`) |
+| Feature | 🆓 Free | ⚡ Ultra Light (`€1.99/mo`) | ☀️ Bright (`€3.99/mo`) | ✨ Luminous (`€5.99/mo`) |
 | :--- | :---: | :---: | :---: | :---: |
-| **Editor completo, firme, redazione, unione PDF** | ✅ | ✅ | ✅ | ✅ |
-| **Cloud esterni (Google Drive, OneDrive, Dropbox)** | ✅ | ✅ | ✅ | ✅ |
-| **Temi esclusivi (Notte OLED, Seppia, Blu Ardesia) & Accenti HEX** | ❌ | ✅ | ✅ | ✅ |
-| **Libreria fino a 5 firme salvate & Timbri vettoriali** | ❌ | ✅ | ✅ | ✅ |
-| **Modelli PDF personalizzati + 4 template pronti** | ❌ | ✅ | ✅ | ✅ |
-| **Sincronizzazione cloud preferenze (Supabase)** | ❌ | ✅ | ✅ | ✅ |
-| **Filigrane personalizzate (testo o logo) & Compressione (3 profili)** | ❌ | ❌ | ✅ | ✅ |
-| **Conversioni (PDF ↔ Immagini / Testo) & Divisione pagine** | ❌ | ❌ | ✅ | ✅ |
-| **Elaborazione multipla (Batch) con export ZIP** | ❌ | ❌ | ✅ | ✅ |
-| **OCR locale nel browser (5 lingue, PDF ricercabili)** | ❌ | ❌ | ❌ | ✅ |
-| **Confronto tra due PDF (Side-by-side, Pixel Diff, Text Diff)** | ❌ | ❌ | ❌ | ✅ |
-| **Rilevamento/rimozione pagine vuote & Automazioni (Pipeline)** | ❌ | ❌ | ❌ | ✅ |
+| **Full editor, signatures, redaction, PDF merging** | ✅ | ✅ | ✅ | ✅ |
+| **External Cloud integrations (Google Drive, OneDrive, Dropbox)** | ✅ | ✅ | ✅ | ✅ |
+| **Exclusive themes (OLED Night, Sepia, Slate Blue) & HEX accents** | ❌ | ✅ | ✅ | ✅ |
+| **Reusable signature library (up to 5) & custom vector stamps** | ❌ | ✅ | ✅ | ✅ |
+| **Custom PDF templates + 4 built-in business presets** | ❌ | ✅ | ✅ | ✅ |
+| **Cloud preference sync across devices (Supabase)** | ❌ | ✅ | ✅ | ✅ |
+| **Custom watermarks (text/logo) & Compression (3 profiles)** | ❌ | ❌ | ✅ | ✅ |
+| **Conversions (PDF ↔ Images / Text) & Page splitting** | ❌ | ❌ | ✅ | ✅ |
+| **Multi-file Batch processing with ZIP archive export** | ❌ | ❌ | ✅ | ✅ |
+| **In-browser local OCR (5 languages, searchable PDFs)** | ❌ | ❌ | ❌ | ✅ |
+| **PDF Comparison (Side-by-side, Pixel Diff, Text Diff)** | ❌ | ❌ | ❌ | ✅ |
+| **Blank page detection/removal & Sequential Automations** | ❌ | ❌ | ❌ | ✅ |
 
-> **Opzioni di fatturazione flessibili:** Oltre all'abbonamento mensile, ogni piano supporta il **Pass 30 giorni** (acquisto singolo senza rinnovo automatico) e il **Pass Annuale** scontato (`22 €`, `44 €`, `66 €`).
+> **Flexible Billing Options:** Alongside monthly subscriptions, every tier supports a one-time **30-Day Pass** (no auto-renewal) and a discounted **Annual Pass** (`€22`, `€44`, `€66`).
 
 <details>
-<summary><b>🔍 Esplora i dettagli tecnici dei moduli avanzati</b></summary>
+<summary><b>🔍 Explore Technical Details of Advanced Modules</b></summary>
 <br>
 
-* **OCR Client-Side (`ocrEngine.ts`):** Basato su `Tesseract.js` caricato on-demand (zero impatto sul bundle iniziale). Supporta Italiano, Inglese, Francese, Spagnolo e Tedesco, generando un livello di testo vettoriale invisibile ma selezionabile sopra le scansioni, con calcolo del *confidence score*.
-* **Confronto Documenti (`pdfCompare.ts`):** Analisi visiva tramite mappa cromatica delle differenze pixel e confronto testuale riga per riga basato su algoritmo LCS (*Longest Common Subsequence*) con report esportabile.
-* **Rilevamento Pagine Vuote (`blankPageDetector.ts`):** Doppia analisi (contenuto vettoriale + bianchezza pixel del canvas) con 3 livelli di sensibilità (*Rigorosa, Bilanciata, Aggressiva*).
-* **Automazioni (`automationRunner.ts`):** Pipeline sequenziali eseguibili in serie su più file (es. *Rimuovi pagine vuote → Applica filigrana → Numera → Comprimi*) con download finale in archivio `.zip` (`jszip`).
-* **Compressione (`brightPdfOps.ts`):** 3 livelli (*Leggera* lossless con pulizia oggetti orfani, *Bilanciata*, *Massima*) con anteprima in tempo reale del peso risparmiato.
+* **Client-Side OCR (`ocrEngine.ts`):** Powered by `Tesseract.js` loaded asynchronously on demand (zero impact on initial bundle load). Supports Italian, English, French, Spanish, and German, overlaying an invisible, searchable vector text layer onto scanned pages along with confidence score metrics.
+* **Document Comparison (`pdfCompare.ts`):** Visual comparison via magenta/red pixel-difference heatmaps and line-by-line textual comparison using an LCS (*Longest Common Subsequence*) algorithm with exportable compliance reports.
+* **Blank Page Detection (`blankPageDetector.ts`):** Dual-pass analysis combining vector text extraction and canvas pixel whiteness evaluation across 3 sensitivity levels (*Strict, Balanced, Aggressive*).
+* **Workflow Automations (`automationRunner.ts`):** Composable sequential pipelines (e.g., *Remove blank pages → Apply confidential watermark → Number pages → Compress*) executable across multiple files with `.zip` export (`jszip`).
+* **Smart Compression (`brightPdfOps.ts`):** Three optimization profiles (*Light* lossless stream/metadata cleanup via `pdf-lib`, *Balanced*, and *Maximum*) with real-time file size savings calculation.
 </details>
 
 ---
 
-## 🏗️ Architettura, UI & Sicurezza
+## 🏗️ Architecture, UI & Security
 
-* **Design System Liquid Glass:** Interfaccia ispirata ad Apple Liquid Glass con filtri SVG dinamici (`feDisplacementMap`, `feTurbulence`), micro-interazioni con `motion/react`, barra di navigazione floating responsive (ottimizzata fino a `390px`) e pieno supporto WCAG.
-* **Autenticazione & Cloud:** Login tramite Email/Password, Magic Link, Google e Apple OAuth via **Supabase**. Integrazione diretta e gratuita con **Google Drive, OneDrive e Dropbox** senza limiti di archiviazione proprietari.
-* **Pagamenti & Fatturazione:** Checkout **Stripe** (abbonamenti e pagamenti una tantum), gestione webhook sicura con verifica della firma crittografica su raw buffer (`express.raw`) e **Stripe Customer Portal** integrato per fatture e disdette autonome.
-* **Sicurezza & Performance:** Nessun segreto esposto lato client, verifica JWT lato server tramite Supabase Admin, protezione open-redirect (`resolveSafeAppOrigin`), code-splitting dinamico delle librerie pesanti e generazione automatica di `sitemap.xml` e `robots.txt`.
+* **Liquid Glass Design System:** Apple Liquid Glass-inspired interface featuring dynamic SVG refraction filters (`feDisplacementMap`, `feTurbulence`), smooth micro-interactions via `motion/react`, a responsive 3-zone floating top bar (optimized down to `390px` mobile viewports), and full WCAG contrast compliance.
+* **Authentication & External Cloud:** Email/Password, passwordless Magic Links, and Google/Apple OAuth powered by **Supabase**. Direct, free integration with **Google Drive, Microsoft OneDrive, and Dropbox**—no proprietary cloud lock-in, storage quotas, or file expiration limits.
+* **Payments & Billing:** **Stripe Checkout** integration (subscriptions and one-time passes), raw-buffer cryptographic webhook signature verification (`express.raw`), and a self-service **Stripe Customer Portal** for invoices and subscription management.
+* **Security & Performance:** Zero secrets exposed client-side, server-side Bearer JWT verification via Supabase Admin, open-redirect protection (`resolveSafeAppOrigin`), dynamic code-splitting for heavy dependencies (`tesseract.js`, `jszip`), and automated `sitemap.xml` / `robots.txt` generation.
 
 ---
 
 ## 📋 Changelog
 
-### `[Unreleased / Latest]` — Store, Piani Avanzati & Architettura Liquid Glass
-* **✨ Nuove Funzionalità**
-  * Introdotti i piani **Ultra Light**, **Bright** e **Luminous** con strumenti avanzati 100% client-side: OCR multilingua, confronto PDF (Pixel & Text Diff), rilevamento pagine vuote, pipeline di automazione ed elaborazione batch.
-  * Aggiunte integrazioni cloud dirette con Google Drive, Microsoft OneDrive e Dropbox.
-  * Lanciata la nuova vetrina `/store` con tabella comparativa, selettore fatturazione (Mensile, Pass 30gg, Pass Annuale) e modale di conferma.
+ — Storefront, Pro Tiers & Liquid Glass Architecture
+* **✨ New Features**
+  * Introduced **Ultra Light**, **Bright**, and **Luminous** tiers with 100% client-side pro tools: multi-language OCR, PDF comparison (Pixel & Text Diff), blank page detector, workflow automation pipelines, and batch processing.
+  * Added direct cloud file picking and saving for Google Drive, Microsoft OneDrive, and Dropbox.
+  * Launched the redesigned `/store` showcase featuring a full comparison matrix, 3-way billing selector (Monthly, 30-Day Pass, Annual Pass), and interactive checkout confirmation modal.
 * **🎨 UI / UX**
-  * Ridisegnata l'interfaccia in stile **Liquid Glass** con barra superiore floating a 3 zone e supporto mobile fino a `390px`.
-  * Aggiunti temi esclusivi (*Notte OLED*, *Seppia Riposante*, *Blu Ardesia*) e selettore colore d'accento HEX sincronizzato su cloud.
-* **🔒 Sicurezza & Backend**
-  * Implementati webhook Stripe con validazione firma crittografica, Customer Portal e protezione open-redirect sui flussi di checkout.
-  * Ottimizzato il caricamento iniziale tramite lazy-loading di `tesseract.js` e `jszip`.
+  * Redesigned the interface with the **Liquid Glass** design system, 3-zone floating navigation bar, and mobile support down to `390px`.
+  * Added exclusive themes (*OLED Night*, *Restful Sepia*, *Slate Blue*) and custom HEX accent colors synced via Supabase.
+* **🔒 Security & Backend**
+  * Implemented cryptographically verified Stripe webhooks, Stripe Customer Portal integration, and open-redirect safeguards on checkout return URLs.
+  * Improved initial load performance via lazy-loading for `tesseract.js` and `jszip`.
+
 
