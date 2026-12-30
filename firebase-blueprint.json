@@ -1,0 +1,136 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Profilo utente autenticato per sincronizzazione spedizioni.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "createdAt", "updatedAt"]
+    },
+    "Shipment": {
+      "title": "Shipment",
+      "description": "Spedizione tracciata tramite API ufficiali dei corrieri con stato normalizzato e cronologia reale.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "trackingCode": { "type": "string", "minLength": 5, "maxLength": 64 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "carrierId": {
+          "type": "string",
+          "enum": [
+            "poste_italiane",
+            "brt",
+            "gls",
+            "sda",
+            "inpost",
+            "dhl",
+            "ups",
+            "fedex",
+            "dpd",
+            "ship24"
+          ]
+        },
+        "carrierName": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "info_received",
+            "in_transit",
+            "out_for_delivery",
+            "delivered",
+            "exception",
+            "expired"
+          ]
+        },
+        "syncState": {
+          "type": "string",
+          "enum": ["synced", "credentials_required", "rate_limited", "not_found", "error"]
+        },
+        "syncMessage": { "type": "string", "maxLength": 300 },
+        "viaAggregator": { "type": "boolean" },
+        "currentLocation": { "type": ["string", "null"], "maxLength": 160 },
+        "currentLat": { "type": ["number", "null"] },
+        "currentLon": { "type": ["number", "null"] },
+        "originLocation": { "type": ["string", "null"], "maxLength": 160 },
+        "originLat": { "type": ["number", "null"] },
+        "originLon": { "type": ["number", "null"] },
+        "destinationLocation": { "type": ["string", "null"], "maxLength": 160 },
+        "destinationLat": { "type": ["number", "null"] },
+        "destinationLon": { "type": ["number", "null"] },
+        "estimatedDeliveryIso": { "type": ["string", "null"], "maxLength": 64 },
+        "progress": { "type": ["number", "null"] },
+        "events": { "type": "array" },
+        "lastSyncedAtIso": { "type": ["string", "null"], "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "trackingCode",
+        "title",
+        "carrierId",
+        "carrierName",
+        "status",
+        "syncState",
+        "syncMessage",
+        "viaAggregator",
+        "currentLocation",
+        "currentLat",
+        "currentLon",
+        "originLocation",
+        "originLat",
+        "originLon",
+        "destinationLocation",
+        "destinationLat",
+        "destinationLon",
+        "estimatedDeliveryIso",
+        "progress",
+        "events",
+        "lastSyncedAtIso",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TrackingNotification": {
+      "title": "TrackingNotification",
+      "description": "Notifica in tempo reale relativa ad aggiornamenti ufficiali di stato delle spedizioni.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "shipmentId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "kind": {
+          "type": "string",
+          "enum": ["created", "transit", "delivery", "delivered", "exception", "sync_notice"]
+        },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "shipmentId", "title", "message", "kind", "read", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Documento profilo dell'utente proprietario"
+    },
+    "/users/{userId}/shipments/{shipmentId}": {
+      "schema": { "$ref": "#/entities/Shipment" },
+      "description": "Spedizioni tracciate dall'utente"
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/TrackingNotification" },
+      "description": "Cronologia notifiche in tempo reale dell'utente"
+    }
+  }
+}

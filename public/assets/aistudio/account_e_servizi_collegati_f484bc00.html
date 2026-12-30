@@ -1,0 +1,737 @@
+<!DOCTYPE html><html lang="it" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account e servizi collegati — PDF Editor Veloce</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'luminous': '#6D28D9',
+        'on-luminous': '#FFFFFF',
+        'luminous-container': '#EDE9FE',
+        'on-luminous-container': '#4C1D95',
+        'light-primary': '#004797',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#005EC4',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#4A5E86',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D7E2FF',
+        'light-on-secondary-container': '#1A3055',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#EFF0F9',
+        'light-on-background': '#191C22',
+        'light-surface': '#F2F3FC',
+        'light-surface-dim': '#D8D9E2',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F7FC',
+        'light-surface-container': '#ECEDF6',
+        'light-surface-container-high': '#E7E8F1',
+        'light-surface-container-highest': '#E1E2EB',
+        'light-on-surface': '#191C22',
+        'light-surface-variant': '#DEE2F1',
+        'light-on-surface-variant': '#424753',
+        'light-outline': '#727784',
+        'light-outline-variant': '#C2C6D5',
+        'light-inverse-surface': '#2E3037',
+        'light-inverse-on-surface': '#EFF0F9',
+        'dark-primary': '#ACC7FF',
+        'dark-on-primary': '#002F68',
+        'dark-primary-container': '#005EC4',
+        'dark-on-primary-container': '#CFDDFF',
+        'dark-secondary': '#B2C7F4',
+        'dark-on-secondary': '#1A3055',
+        'dark-secondary-container': '#344970',
+        'dark-on-secondary-container': '#D7E2FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131A',
+        'dark-on-background': '#E1E2EB',
+        'dark-surface': '#11131A',
+        'dark-surface-dim': '#11131A',
+        'dark-surface-bright': '#373940',
+        'dark-surface-container-lowest': '#0B0E14',
+        'dark-surface-container-low': '#191C22',
+        'dark-surface-container': '#1D2026',
+        'dark-surface-container-high': '#272A31',
+        'dark-surface-container-highest': '#32353C',
+        'dark-on-surface': '#E1E2EB',
+        'dark-surface-variant': '#424753',
+        'dark-on-surface-variant': '#C2C6D5',
+        'dark-outline': '#8C909E',
+        'dark-outline-variant': '#424753',
+        'dark-inverse-surface': '#E1E2EB',
+        'dark-inverse-on-surface': '#2E3037',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface-container text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Application Bar -->
+    <header class="sticky top-0 z-40 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-gutter-xl h-16 flex items-center justify-between gap-gutter-md">
+        <!-- Left: Brand + Back to Editor -->
+        <div class="flex items-center gap-gutter-md shrink-0">
+          <a href="#account" class="flex items-center gap-2.5 text-light-on-surface hover:opacity-85 transition-opacity duration-state-change">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-primary-container text-light-on-primary-container shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">picture_as_pdf</span>
+            </span>
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface whitespace-nowrap">PDF Editor Veloce</span>
+          </a>
+
+          <span class="h-5 w-px bg-light-outline-variant hidden sm:inline-block" aria-hidden="true"></span>
+
+          <a href="#editor" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md whitespace-nowrap">Editor</span>
+          </a>
+        </div>
+
+        <!-- Center: Section Anchor Navigation -->
+        <nav aria-label="Sezioni pagina" class="hidden lg:flex items-center gap-gutter-xs shrink-0">
+          <a href="#account" class="px-3 py-1.5 rounded bg-light-secondary-container/60 text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md whitespace-nowrap">Account</span>
+          </a>
+          <a href="#integrazioni" class="px-3 py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md whitespace-nowrap">Cloud</span>
+          </a>
+          <a href="#acquisti" class="px-3 py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md whitespace-nowrap">Acquisti</span>
+          </a>
+          <a href="#confronto" class="px-3 py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md whitespace-nowrap">Piani</span>
+          </a>
+        </nav>
+
+        <!-- Right: User Identity Pill + Esci -->
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-light-secondary-container text-light-on-secondary-container shrink-0">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">person</span>
+            </span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface hidden md:inline whitespace-nowrap">saverio02121977@gmail.com</span>
+            <span data-component-id="badge-primary" data-component-type="badge" data-component-variant="primary" role="status" class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm whitespace-nowrap">Ultra Light</span>
+            </span>
+          </div>
+
+          <!-- COMPONENT: button-tertiary -->
+          <button data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-high hover:text-light-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">logout</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Esci</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 w-full max-w-[1160px] mx-auto px-gutter-xl py-section flex flex-col gap-section">
+
+      <!-- Section 1: Account & Subscription Command Center -->
+      <section id="account" class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-sm max-w-2xl">
+          <!-- COMPONENT: typography-display -->
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg text-light-on-surface text-balance">Account e servizi collegati</h1>
+          <!-- COMPONENT: typography-body -->
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">Accedi o crea un account per preparare i futuri piani Premium. L&#39;utilizzo base dell&#39;editor PDF resta completamente gratuito e libero anche senza registrazione.</p>
+        </div>
+
+        <!-- Unified Account & Subscription Card -->
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg shadow-sm overflow-hidden">
+          <!-- Top Highlight Bar: Active Plan & Primary CTA -->
+          <div class="p-gutter-lg bg-light-surface-container-low border-b border-light-outline-variant flex flex-col md:flex-row md:items-center md:justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Piano attivo</span>
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container">
+                  <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Attivo</span>
+                </span>
+              </div>
+
+              <div class="flex flex-wrap items-baseline gap-gutter-md">
+                <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Ultra Light</h2>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Account: <strong class="font-semibold text-light-on-surface">saverio02121977@gmail.com</strong></span>
+              </div>
+
+              <!-- Structured Plan Metadata Pills -->
+              <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+                <div class="inline-flex items-center gap-1.5 text-light-on-surface-variant">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">payments</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm">Modalità: <strong class="font-medium text-light-on-surface">Abbonamento mensile</strong></span>
+                </div>
+                <span class="text-light-outline-variant" aria-hidden="true">•</span>
+                <div class="inline-flex items-center gap-1.5 text-light-on-surface-variant">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">event</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm">Rinnovo / scadenza: <strong class="font-medium text-light-on-surface tabular-nums">30 gennaio 2027</strong></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Hierarchy: 1 Primary CTA + 1 Subtle Refresh -->
+            <div class="flex items-center gap-gutter-sm shrink-0">
+              <!-- COMPONENT: button-with-icon -->
+              <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-light-primary-container text-light-on-primary-container hover:bg-light-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">credit_card</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Gestisci abbonamento</span>
+              </button>
+
+              <!-- COMPONENT: button-secondary -->
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+                <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">refresh</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Aggiorna</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Connected Cloud Accounts List -->
+          <div class="p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Account collegati</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Servizi cloud esterni gratuiti per aprire e salvare i tuoi PDF su richiesta esplicita. Autorizzazione tramite OAuth ufficiale (disponibile prossimamente).</p>
+            </div>
+
+            <div class="divide-y divide-light-outline-variant border border-light-outline-variant rounded-md overflow-hidden">
+              <!-- Google Drive Row -->
+              <div class="p-gutter-md bg-light-surface-container-lowest flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+                <div class="flex items-start gap-gutter-md">
+                  <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-container-low border border-light-outline-variant text-light-primary shrink-0">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">cloud</span>
+                  </span>
+                  <div class="flex flex-col gap-1">
+                    <div class="flex flex-wrap items-center gap-gutter-sm">
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Google Drive</span>
+                      <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container-high text-light-on-surface-variant">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Non collegato · Disponibile prossimamente</span>
+                      </span>
+                    </div>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Accesso OAuth ufficiale ai soli file PDF selezionati o salvati tramite l&#39;editor. Nessuna password richiesta.</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-gutter-sm shrink-0">
+                  <button data-component-id="button-primary-disabled" data-component-type="button" data-component-variant="primary" type="button" disabled class="inline-flex items-center justify-center px-gutter-md py-2 rounded bg-light-surface-container-high text-light-on-surface-variant border border-light-outline-variant cursor-not-allowed opacity-75">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Collega</span>
+                  </button>
+                  <button type="button" disabled class="inline-flex items-center justify-center px-gutter-md py-2 rounded bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant cursor-not-allowed opacity-55">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Scollega</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Microsoft OneDrive Row -->
+              <div class="p-gutter-md bg-light-surface-container-lowest flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+                <div class="flex items-start gap-gutter-md">
+                  <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-container-low border border-light-outline-variant text-light-primary shrink-0">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">cloud_queue</span>
+                  </span>
+                  <div class="flex flex-col gap-1">
+                    <div class="flex flex-wrap items-center gap-gutter-sm">
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Microsoft OneDrive</span>
+                      <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container-high text-light-on-surface-variant">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Non collegato · Disponibile prossimamente</span>
+                      </span>
+                    </div>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Autorizzazione OAuth ufficiale con permessi minimi limitati ai documenti scelti dall&#39;utente. Nessuna password richiesta.</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-gutter-sm shrink-0">
+                  <button type="button" disabled class="inline-flex items-center justify-center px-gutter-md py-2 rounded bg-light-surface-container-high text-light-on-surface-variant border border-light-outline-variant cursor-not-allowed opacity-75">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Collega</span>
+                  </button>
+                  <button type="button" disabled class="inline-flex items-center justify-center px-gutter-md py-2 rounded bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant cursor-not-allowed opacity-55">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Scollega</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Dropbox Row -->
+              <div class="p-gutter-md bg-light-surface-container-lowest flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+                <div class="flex items-start gap-gutter-md">
+                  <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-container-low border border-light-outline-variant text-light-primary shrink-0">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">folder_shared</span>
+                  </span>
+                  <div class="flex flex-col gap-1">
+                    <div class="flex flex-wrap items-center gap-gutter-sm">
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Dropbox</span>
+                      <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container-high text-light-on-surface-variant">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Non collegato · Disponibile prossimamente</span>
+                      </span>
+                    </div>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Connessione OAuth ufficiale con permessi ristretti ai soli file PDF gestiti dall&#39;utente. Nessuna password richiesta.</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-gutter-sm shrink-0">
+                  <button type="button" disabled class="inline-flex items-center justify-center px-gutter-md py-2 rounded bg-light-surface-container-high text-light-on-surface-variant border border-light-outline-variant cursor-not-allowed opacity-75">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Collega</span>
+                  </button>
+                  <button type="button" disabled class="inline-flex items-center justify-center px-gutter-md py-2 rounded bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant cursor-not-allowed opacity-55">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Scollega</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Cloud Integrations Detail -->
+      <section id="integrazioni" class="flex flex-col gap-gutter-lg pt-gutter-md border-t border-light-outline-variant">
+        <div class="flex flex-col gap-gutter-xs max-w-2xl">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Gratuite per tutti · In sviluppo</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface text-balance">I tuoi PDF, dove vuoi tu.</h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">Apri e salva i tuoi documenti con Google Drive, OneDrive e Dropbox, utilizzando lo spazio che hai già. Le integrazioni sono gratuite per tutti e non richiedono alcun abbonamento Premium né un account Veloce.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Google Drive Card -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-lg shadow-sm">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-2.5">
+                  <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">cloud</span>
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Google Drive</h3>
+                </div>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Gratuito</span>
+                </span>
+              </header>
+
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Apri e salva i tuoi PDF utilizzando lo spazio del tuo account Google, senza limiti aggiuntivi imposti da Veloce.</p>
+
+              <ul class="flex flex-col gap-gutter-sm">
+                <li class="flex items-start gap-2">
+                  <span class="material-symbols-outlined text-[18px] text-light-primary mt-0.5 shrink-0" aria-hidden="true">check</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Apertura di documenti PDF dal proprio Drive</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="material-symbols-outlined text-[18px] text-light-primary mt-0.5 shrink-0" aria-hidden="true">check</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Salvataggio ed esportazione esplicita dei PDF modificati</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="material-symbols-outlined text-[18px] text-light-primary mt-0.5 shrink-0" aria-hidden="true">check</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Scollegamento e revoca delle autorizzazioni in qualsiasi momento</span>
+                </li>
+              </ul>
+            </div>
+
+            <footer class="pt-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-xs">
+              <div class="flex items-start gap-2 text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-[16px] mt-0.5 shrink-0" aria-hidden="true">key</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Accesso OAuth ufficiale ai soli file PDF selezionati o salvati tramite l&#39;editor. Nessuna password richiesta.</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Stato: in sviluppo (OAuth non ancora attivo)</span>
+            </footer>
+          </article>
+
+          <!-- Microsoft OneDrive Card -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-lg shadow-sm">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-2.5">
+                  <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">cloud_queue</span>
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Microsoft OneDrive</h3>
+                </div>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Gratuito</span>
+                </span>
+              </header>
+
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Apri e salva i tuoi PDF dal tuo spazio personale Microsoft OneDrive, mantenendo il pieno controllo sulle autorizzazioni.</p>
+
+              <ul class="flex flex-col gap-gutter-sm">
+                <li class="flex items-start gap-2">
+                  <span class="material-symbols-outlined text-[18px] text-light-primary mt-0.5 shrink-0" aria-hidden="true">check</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Apertura di documenti PDF dal proprio OneDrive</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="material-symbols-outlined text-[18px] text-light-primary mt-0.5 shrink-0" aria-hidden="true">check</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Salvataggio su richiesta esplicita dell&#39;utente</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="material-symbols-outlined text-[18px] text-light-primary mt-0.5 shrink-0" aria-hidden="true">check</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Scollegamento rapido e gestione dei permessi</span>
+                </li>
+              </ul>
+            </div>
+
+            <footer class="pt-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-xs">
+              <div class="flex items-start gap-2 text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-[16px] mt-0.5 shrink-0" aria-hidden="true">key</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Autorizzazione OAuth ufficiale con permessi minimi limitati ai documenti scelti dall&#39;utente. Nessuna password richiesta.</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Stato: in sviluppo (OAuth non ancora attivo)</span>
+            </footer>
+          </article>
+
+          <!-- Dropbox Card -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-lg shadow-sm">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-2.5">
+                  <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">folder_shared</span>
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Dropbox</h3>
+                </div>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Gratuito</span>
+                </span>
+              </header>
+
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Collega il tuo account Dropbox per aprire, modificare ed esportare i PDF direttamente nel tuo spazio personale.</p>
+
+              <ul class="flex flex-col gap-gutter-sm">
+                <li class="flex items-start gap-2">
+                  <span class="material-symbols-outlined text-[18px] text-light-primary mt-0.5 shrink-0" aria-hidden="true">check</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Apertura di file PDF salvati su Dropbox</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="material-symbols-outlined text-[18px] text-light-primary mt-0.5 shrink-0" aria-hidden="true">check</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Esportazione e salvataggio solo su comando esplicito</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="material-symbols-outlined text-[18px] text-light-primary mt-0.5 shrink-0" aria-hidden="true">check</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Scollegamento e revoca delle autorizzazioni quando vuoi</span>
+                </li>
+              </ul>
+            </div>
+
+            <footer class="pt-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-xs">
+              <div class="flex items-start gap-2 text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-[16px] mt-0.5 shrink-0" aria-hidden="true">key</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Connessione OAuth ufficiale con permessi ristretti ai soli file PDF gestiti dall&#39;utente. Nessuna password richiesta.</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Stato: in sviluppo (OAuth non ancora attivo)</span>
+            </footer>
+          </article>
+        </div>
+
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant max-w-3xl">
+          PDF Editor Veloce non offre un proprio archivio cloud e non applica quote di archiviazione aggiuntive: si applicano i limiti e le condizioni dei rispettivi fornitori. Nessun file viene caricato automaticamente; il salvataggio su Google Drive, OneDrive o Dropbox avverrà soltanto su richiesta esplicita dell&#39;utente, mentre il salvataggio locale resta sempre disponibile.
+        </p>
+      </section>
+
+      <!-- Section 3: Permanent Purchases -->
+      <section id="acquisti" class="flex flex-col gap-gutter-lg pt-gutter-md border-t border-light-outline-variant">
+        <div class="flex flex-col gap-gutter-xs max-w-2xl">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Acquisti permanenti</h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">In alternativa all&#39;abbonamento, è previsto lo sblocco permanente di singole funzionalità Premium senza bisogno di un piano attivo, secondo condizioni che saranno definite prima del lancio.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- 1: OCR avanzato -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md shadow-sm">
+            <div class="flex flex-col gap-gutter-sm">
+              <header class="flex items-center gap-2.5">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface-container-low text-light-primary shrink-0">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">document_scanner</span>
+                </span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">OCR avanzato</h3>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Riconoscimento ottico del testo per documenti scansionati e immagini PDF.</p>
+            </div>
+            <footer class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Prezzo da definire</span>
+              <span class="inline-flex items-center px-2.5 py-1 rounded bg-light-surface-container-high text-light-on-surface-variant">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm whitespace-nowrap">Disponibile prossimamente</span>
+              </span>
+            </footer>
+          </article>
+
+          <!-- 2: Compressione avanzata -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md shadow-sm">
+            <div class="flex flex-col gap-gutter-sm">
+              <header class="flex items-center gap-2.5">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface-container-low text-light-primary shrink-0">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">compress</span>
+                </span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Compressione avanzata</h3>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Controllo mirato del bilanciamento tra peso del file e nitidezza.</p>
+            </div>
+            <footer class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Prezzo da definire</span>
+              <span class="inline-flex items-center px-2.5 py-1 rounded bg-light-surface-container-high text-light-on-surface-variant">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm whitespace-nowrap">Disponibile prossimamente</span>
+              </span>
+            </footer>
+          </article>
+
+          <!-- 3: Filigrane personalizzate -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md shadow-sm">
+            <div class="flex flex-col gap-gutter-sm">
+              <header class="flex items-center gap-2.5">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface-container-low text-light-primary shrink-0">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">branding_watermark</span>
+                </span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Filigrane personalizzate</h3>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Applicazione di filigrane testuali o grafiche su singole o più pagine.</p>
+            </div>
+            <footer class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Prezzo da definire</span>
+              <span class="inline-flex items-center px-2.5 py-1 rounded bg-light-surface-container-high text-light-on-surface-variant">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm whitespace-nowrap">Disponibile prossimamente</span>
+              </span>
+            </footer>
+          </article>
+
+          <!-- 4: Modelli PDF personalizzati -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md shadow-sm">
+            <div class="flex flex-col gap-gutter-sm">
+              <header class="flex items-center gap-2.5">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface-container-low text-light-primary shrink-0">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">view_quilt</span>
+                </span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Modelli PDF personalizzati</h3>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Salvataggio e riutilizzo di strutture e pagine ricorrenti.</p>
+            </div>
+            <footer class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Prezzo da definire</span>
+              <span class="inline-flex items-center px-2.5 py-1 rounded bg-light-surface-container-high text-light-on-surface-variant">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm whitespace-nowrap">Disponibile prossimamente</span>
+              </span>
+            </footer>
+          </article>
+
+          <!-- 5: Confronto documenti -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md shadow-sm">
+            <div class="flex flex-col gap-gutter-sm">
+              <header class="flex items-center gap-2.5">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface-container-low text-light-primary shrink-0">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">difference</span>
+                </span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Confronto documenti</h3>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Evidenziazione delle differenze tra due versioni dello stesso PDF.</p>
+            </div>
+            <footer class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Prezzo da definire</span>
+              <span class="inline-flex items-center px-2.5 py-1 rounded bg-light-surface-container-high text-light-on-surface-variant">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm whitespace-nowrap">Disponibile prossimamente</span>
+              </span>
+            </footer>
+          </article>
+
+          <!-- 6: Timbri personalizzati -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md shadow-sm">
+            <div class="flex flex-col gap-gutter-sm">
+              <header class="flex items-center gap-2.5">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface-container-low text-light-primary shrink-0">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">approval</span>
+                </span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Timbri personalizzati</h3>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Creazione e gestione di timbri pronti da apporre sui documenti.</p>
+            </div>
+            <footer class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Prezzo da definire</span>
+              <span class="inline-flex items-center px-2.5 py-1 rounded bg-light-surface-container-high text-light-on-surface-variant">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm whitespace-nowrap">Disponibile prossimamente</span>
+              </span>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 4: Plan Feature Comparison -->
+      <section id="confronto" class="flex flex-col gap-gutter-lg pt-gutter-md border-t border-light-outline-variant">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Confronto funzionalità previste</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Panoramica delle funzionalità incluse nel piano gratuito e nei piani dedicati.</p>
+        </div>
+
+        <!-- COMPONENT: table-standard -->
+        <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto bg-light-surface-container-lowest border border-light-outline-variant rounded-lg shadow-sm">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-light-outline-variant bg-light-surface-container-low">
+                <th scope="col" class="py-gutter-md px-gutter-lg w-[46%]">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Funzionalità</span>
+                </th>
+                <th scope="col" class="py-gutter-md px-gutter-md text-center">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Gratuito</span>
+                </th>
+                <th scope="col" class="py-gutter-md px-gutter-md text-center bg-light-secondary-container/40">
+                  <div class="flex flex-col items-center gap-0.5">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary">Ultra Light</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-secondary-container">Piano attuale</span>
+                  </div>
+                </th>
+                <th scope="col" class="py-gutter-md px-gutter-md text-center">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary">Bright</span>
+                </th>
+                <th scope="col" class="py-gutter-md px-gutter-md text-center">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-luminous">Luminous</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-outline-variant">
+              <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <td class="py-3.5 px-gutter-lg"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Editor PDF completo (testo, evidenzia, disegna, forme, immagini, firma, oscura)</span></td>
+                <td class="py-3.5 px-gutter-md text-center"><span class="material-symbols-outlined text-[20px] text-light-primary" aria-label="Incluso">check</span></td>
+                <td class="py-3.5 px-gutter-md text-center bg-light-secondary-container/20"><span class="material-symbols-outlined text-[20px] text-light-primary" aria-label="Incluso">check</span></td>
+                <td class="py-3.5 px-gutter-md text-center"><span class="material-symbols-outlined text-[20px] text-light-primary" aria-label="Incluso">check</span></td>
+                <td class="py-3.5 px-gutter-md text-center"><span class="material-symbols-outlined text-[20px] text-light-primary" aria-label="Incluso">check</span></td>
+              </tr>
+              <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <td class="py-3.5 px-gutter-lg"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Gestione pagine (ruota, duplica, riordina, unisci, numeri di pagina)</span></td>
+                <td class="py-3.5 px-gutter-md text-center"><span class="material-symbols-outlined text-[20px] text-light-primary" aria-label="Incluso">check</span></td>
+                <td class="py-3.5 px-gutter-md text-center bg-light-secondary-container/20"><span class="material-symbols-outlined text-[20px] text-light-primary" aria-label="Incluso">check</span></td>
+                <td class="py-3.5 px-gutter-md text-center"><span class="material-symbols-outlined text-[20px] text-light-primary" aria-label="Incluso">check</span></td>
+                <td class="py-3.5 px-gutter-md text-center"><span class="material-symbols-outlined text-[20px] text-light-primary" aria-label="Incluso">check</span></td>
+              </tr>
+              <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <td class="py-3.5 px-gutter-lg"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Integrazioni Google Drive, OneDrive e Dropbox (in arrivo)</span></td>
+                <td class="py-3.5 px-gutter-md text-center"><span class="material-symbols-outlined text-[20px] text-light-primary" aria-label="Incluso">check</span></td>
+                <td class="py-3.5 px-gutter-md text-center bg-light-secondary-container/20"><span class="material-symbols-outlined text-[20px] text-light-primary" aria-label="Incluso">check</span></td>
+                <td class="py-3.5 px-gutter-md text-center"><span class="material-symbols-outlined text-[20px] text-light-primary" aria-label="Incluso">check</span></td>
+                <td class="py-3.5 px-gutter-md text-center"><span class="material-symbols-outlined text-[20px] text-light-primary" aria-label="Incluso">check</span></td>
+              </tr>
+              <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <td class="py-3.5 px-gutter-lg"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Temi esclusivi e colore d&#39;accento personalizzato (Disponibile ora)</span></td>
+                <td class="py-3.5 px-gutter-md text-center"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant" aria-label="Non incluso">—</span></td>
+                <td class="py-3.5 px-gutter-md text-center bg-light-secondary-container/20"><span class="material-symbols-outlined text-[20px] text-light-primary" aria-label="Incluso">check</span></td>
+                <td class="py-3.5 px-gutter-md text-center"><span class="material-symbols-outlined text-[20px] text-light-primary" aria-label="Incluso">check</span></td>
+                <td class="py-3.5 px-gutter-md text-center"><span class="material-symbols-outlined text-[20px] text-light-primary" aria-label="Incluso">check</span></td>
+              </tr>
+              <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <td class="py-3.5 px-gutter-lg"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Libreria firme riutilizzabili, timbri e modelli PDF personalizzati (Disponibile ora)</span></td>
+                <td class="py-3.5 px-gutter-md text-center"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant" aria-label="Non incluso">—</span></td>
+                <td class="py-3.5 px-gutter-md text-center bg-light-secondary-container/20"><span class="material-symbols-outlined text-[20px] text-light-primary" aria-label="Incluso">check</span></td>
+                <td class="py-3.5 px-gutter-md text-center"><span class="material-symbols-outlined text-[20px] text-light-primary" aria-label="Incluso">check</span></td>
+                <td class="py-3.5 px-gutter-md text-center"><span class="material-symbols-outlined text-[20px] text-light-primary" aria-label="Incluso">check</span></td>
+              </tr>
+              <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <td class="py-3.5 px-gutter-lg"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Sincronizzazione delle preferenze sul profilo (Disponibile ora)</span></td>
+                <td class="py-3.5 px-gutter-md text-center"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant" aria-label="Non incluso">—</span></td>
+                <td class="py-3.5 px-gutter-md text-center bg-light-secondary-container/20"><span class="material-symbols-outlined text-[20px] text-light-primary" aria-label="Incluso">check</span></td>
+                <td class="py-3.5 px-gutter-md text-center"><span class="material-symbols-outlined text-[20px] text-light-primary" aria-label="Incluso">check</span></td>
+                <td class="py-3.5 px-gutter-md text-center"><span class="material-symbols-outlined text-[20px] text-light-primary" aria-label="Incluso">check</span></td>
+              </tr>
+              <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <td class="py-3.5 px-gutter-lg"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Elaborazione multipla, conversioni avanzate e compressione personalizzabile (Disponibile ora)</span></td>
+                <td class="py-3.5 px-gutter-md text-center"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant" aria-label="Non incluso">—</span></td>
+                <td class="py-3.5 px-gutter-md text-center bg-light-secondary-container/20"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant" aria-label="Non incluso">—</span></td>
+                <td class="py-3.5 px-gutter-md text-center"><span class="material-symbols-outlined text-[20px] text-light-primary" aria-label="Incluso">check</span></td>
+                <td class="py-3.5 px-gutter-md text-center"><span class="material-symbols-outlined text-[20px] text-light-primary" aria-label="Incluso">check</span></td>
+              </tr>
+              <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <td class="py-3.5 px-gutter-lg"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Filigrane personalizzate e organizzazione avanzata dei documenti (Disponibile ora)</span></td>
+                <td class="py-3.5 px-gutter-md text-center"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant" aria-label="Non incluso">—</span></td>
+                <td class="py-3.5 px-gutter-md text-center bg-light-secondary-container/20"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant" aria-label="Non incluso">—</span></td>
+                <td class="py-3.5 px-gutter-md text-center"><span class="material-symbols-outlined text-[20px] text-light-primary" aria-label="Incluso">check</span></td>
+                <td class="py-3.5 px-gutter-md text-center"><span class="material-symbols-outlined text-[20px] text-light-primary" aria-label="Incluso">check</span></td>
+              </tr>
+              <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <td class="py-3.5 px-gutter-lg"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">OCR avanzato e confronto tra documenti PDF (Disponibile ora)</span></td>
+                <td class="py-3.5 px-gutter-md text-center"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant" aria-label="Non incluso">—</span></td>
+                <td class="py-3.5 px-gutter-md text-center bg-light-secondary-container/20"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant" aria-label="Non incluso">—</span></td>
+                <td class="py-3.5 px-gutter-md text-center"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant" aria-label="Non incluso">—</span></td>
+                <td class="py-3.5 px-gutter-md text-center"><span class="material-symbols-outlined text-[20px] text-light-primary" aria-label="Incluso">check</span></td>
+              </tr>
+              <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <td class="py-3.5 px-gutter-lg"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Automazioni ripetitive, rimozione pagine vuote ed elaborazione professionale (Disponibile ora)</span></td>
+                <td class="py-3.5 px-gutter-md text-center"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant" aria-label="Non incluso">—</span></td>
+                <td class="py-3.5 px-gutter-md text-center bg-light-secondary-container/20"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant" aria-label="Non incluso">—</span></td>
+                <td class="py-3.5 px-gutter-md text-center"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant" aria-label="Non incluso">—</span></td>
+                <td class="py-3.5 px-gutter-md text-center"><span class="material-symbols-outlined text-[20px] text-light-primary" aria-label="Incluso">check</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+
+</body></html>

@@ -1,0 +1,227 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && isValidId(userId) && request.auth.uid == userId;
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'displayName', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'createdAt', 'updatedAt'])
+        && data.uid is string && data.uid == userId && data.uid == request.auth.uid
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCarrierId(carrierId) {
+      return carrierId in [
+        'poste_italiane',
+        'brt',
+        'gls',
+        'sda',
+        'inpost',
+        'dhl',
+        'ups',
+        'fedex',
+        'dpd',
+        'ship24'
+      ];
+    }
+
+    function isValidStatus(status) {
+      return status in [
+        'pending',
+        'info_received',
+        'in_transit',
+        'out_for_delivery',
+        'delivered',
+        'exception',
+        'expired'
+      ];
+    }
+
+    function isValidSyncState(syncState) {
+      return syncState in [
+        'synced',
+        'credentials_required',
+        'rate_limited',
+        'not_found',
+        'error'
+      ];
+    }
+
+    function isNullableString(val, maxLen) {
+      return val == null || (val is string && val.size() <= maxLen);
+    }
+
+    function isNullableCoord(lat, lon) {
+      return (lat == null && lon == null)
+        || (lat is number && lat >= -90 && lat <= 90 && lon is number && lon >= -180 && lon <= 180);
+    }
+
+    function isNullableProgress(val) {
+      return val == null || (val is number && val >= 0 && val <= 100);
+    }
+
+    function isValidShipment(data, userId, shipmentId) {
+      return data.keys().hasAll([
+          'id', 'ownerId', 'trackingCode', 'title',
+          'carrierId', 'carrierName', 'status', 'syncState', 'syncMessage', 'viaAggregator',
+          'currentLocation', 'currentLat', 'currentLon',
+          'originLocation', 'originLat', 'originLon',
+          'destinationLocation', 'destinationLat', 'destinationLon',
+          'estimatedDeliveryIso', 'progress', 'events', 'lastSyncedAtIso',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'ownerId', 'trackingCode', 'title',
+          'carrierId', 'carrierName', 'status', 'syncState', 'syncMessage', 'viaAggregator',
+          'currentLocation', 'currentLat', 'currentLon',
+          'originLocation', 'originLat', 'originLon',
+          'destinationLocation', 'destinationLat', 'destinationLon',
+          'estimatedDeliveryIso', 'progress', 'events', 'lastSyncedAtIso',
+          'createdAt', 'updatedAt'
+        ])
+        && data.id is string && data.id == shipmentId && isValidId(data.id)
+        && data.ownerId is string && data.ownerId == userId && data.ownerId == request.auth.uid
+        && data.trackingCode is string && data.trackingCode.size() >= 5 && data.trackingCode.size() <= 64
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 120
+        && data.carrierId is string && isValidCarrierId(data.carrierId)
+        && data.carrierName is string && data.carrierName.size() >= 1 && data.carrierName.size() <= 64
+        && data.status is string && isValidStatus(data.status)
+        && data.syncState is string && isValidSyncState(data.syncState)
+        && data.syncMessage is string && data.syncMessage.size() <= 300
+        && data.viaAggregator is bool
+        && isNullableString(data.currentLocation, 160)
+        && isNullableCoord(data.currentLat, data.currentLon)
+        && isNullableString(data.originLocation, 160)
+        && isNullableCoord(data.originLat, data.originLon)
+        && isNullableString(data.destinationLocation, 160)
+        && isNullableCoord(data.destinationLat, data.destinationLon)
+        && isNullableString(data.estimatedDeliveryIso, 64)
+        && isNullableProgress(data.progress)
+        && data.events is list && data.events.size() <= 30
+        && (data.events.size() == 0 || data.events[0] is map)
+        && isNullableString(data.lastSyncedAtIso, 64)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidNotificationKind(kind) {
+      return kind in ['created', 'transit', 'delivery', 'delivered', 'exception', 'sync_notice'];
+    }
+
+    function isValidNotification(data, userId, notificationId) {
+      return data.keys().hasAll([
+          'id', 'ownerId', 'shipmentId', 'title', 'message', 'kind', 'read', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'ownerId', 'shipmentId', 'title', 'message', 'kind', 'read', 'createdAt'
+        ])
+        && data.id is string && data.id == notificationId && isValidId(data.id)
+        && data.ownerId is string && data.ownerId == userId && data.ownerId == request.auth.uid
+        && data.shipmentId is string && isValidId(data.shipmentId)
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 120
+        && data.message is string && data.message.size() >= 1 && data.message.size() <= 240
+        && data.kind is string && isValidNotificationKind(data.kind)
+        && data.read is bool
+        && data.createdAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow list: if false;
+      allow create: if isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'updatedAt'])
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time;
+      allow delete: if false;
+
+      match /shipments/{shipmentId} {
+        allow get: if isOwner(userId) && isValidId(shipmentId);
+        allow list: if isSignedIn() && request.auth.uid == userId && resource.data.ownerId == request.auth.uid;
+        allow create: if isOwner(userId)
+          && isValidId(shipmentId)
+          && isValidShipment(incoming(), userId, shipmentId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isOwner(userId)
+          && isValidId(shipmentId)
+          && isValidShipment(incoming(), userId, shipmentId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().id == existing().id
+          && incoming().trackingCode == existing().trackingCode
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'carrierId',
+            'carrierName',
+            'status',
+            'syncState',
+            'syncMessage',
+            'viaAggregator',
+            'currentLocation',
+            'currentLat',
+            'currentLon',
+            'originLocation',
+            'originLat',
+            'originLon',
+            'destinationLocation',
+            'destinationLat',
+            'destinationLon',
+            'estimatedDeliveryIso',
+            'progress',
+            'events',
+            'lastSyncedAtIso',
+            'updatedAt'
+          ]);
+        allow delete: if isOwner(userId) && isValidId(shipmentId);
+      }
+
+      match /notifications/{notificationId} {
+        allow get: if isOwner(userId) && isValidId(notificationId);
+        allow list: if isSignedIn() && request.auth.uid == userId && resource.data.ownerId == request.auth.uid;
+        allow create: if isOwner(userId)
+          && isValidId(notificationId)
+          && isValidNotification(incoming(), userId, notificationId)
+          && incoming().createdAt == request.time;
+        allow update: if isOwner(userId)
+          && isValidId(notificationId)
+          && isValidNotification(incoming(), userId, notificationId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().id == existing().id
+          && incoming().shipmentId == existing().shipmentId
+          && incoming().createdAt == existing().createdAt
+          && incoming().diff(existing()).affectedKeys().hasOnly(['read']);
+        allow delete: if isOwner(userId) && isValidId(notificationId);
+      }
+    }
+  }
+}
